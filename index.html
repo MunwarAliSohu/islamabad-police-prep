@@ -110,4 +110,48 @@ function rv(m){
   $('rv').innerHTML=h||'<div class="card" style="text-align:center">&#127881; Koi ghalti nahi!</div>'}
 home();
 
-</script><footer>Islamabad Police Past Papers &bull; Special for Qasir Nawaz Machhi</footer></body></html>
+</script>
+    $('rv').innerHTML=h||'<div class="card" style="text-align:center">🎉 Koi ghalti nahi!</div>'}
+home();
+
+</script>
+
+<!-- PASTE THE FIREBASE CODE HERE -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
+  import { getFirestore, collection, addDoc, getDocs, doc, setDoc } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCNx1YReWbqfgBTvrXF3t4RyVrl58YE0JQ",
+    authDomain: "://firebaseapp.com",
+    projectId: "test-prepration-ba514",
+    storageBucket: "test-prepration-ba514.firebasestorage.app",
+    messagingSenderId: "701786973137",
+    appId: "1:701786973137:web:ac048ed8f8d43315f836f0",
+    measurementId: "G-1CKLE655D6"
+  };
+
+  const SUPERVISOR_EMAIL = "nadeem@testprep.app";
+  const USER_DOMAIN = "@testprep.app";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Login helper: accepts either "shafiq" or "shafiq@testprep.app"
+  window.loginUser = async function(usernameOrEmail, password) {
+    const cleanInput = usernameOrEmail.trim().toLowerCase();
+    const email = cleanInput.includes("@") ? cleanInput : `${cleanInput}${USER_DOMAIN}`;
+    return await signInWithEmailAndPassword(auth, email, password);
+  };
+
+  // Role check helper
+  window.isSupervisor = function(user) {
+    return user && user.email && user.email.toLowerCase() === SUPERVISOR_EMAIL;
+  };
+</script>
+
+<footer>Islamabad Police Past Papers &bull; Special for Qasir Nawaz Machhi</footer></body></html>
+
+  <footer>Islamabad Police Past Papers &bull; Special for Qasir Nawaz Machhi</footer></body></html>
