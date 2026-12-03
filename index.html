@@ -109,18 +109,23 @@ function rv(m){
     h+=`<div class="card rv ${ok?'':'w'}"><b>${i+1}. ${esc(q[0])}</b><p>Your: <span class="${ok?'correct':'wrong'}">${y}</span></p><p>Sahi: <span class="correct">${L[q[2]]}) ${esc(q[1][q[2]])}</span></p>${q[3]?`<div class="ex">${esc(q[3])}</div>`:''}</div>`});
   $('rv').innerHTML=h||'<div class="card" style="text-align:center">&#127881; Koi ghalti nahi!</div>'}
 home();
+<!-- LOGIN SCREEN OVERLAY & FIREBASE AUTH -->
+<div id="authOverlay" style="position:fixed;inset:0;background:linear-gradient(135deg,#071d42,#0a2a5a 55%,#1a4a96);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#fff;border-radius:20px;padding:28px 22px;max-width:380px;width:100%;box-shadow:0 12px 32px #0006;text-align:center">
+    <span style="display:inline-block;background:#d4a73a;color:#3a2a00;font-size:11px;font-weight:700;letter-spacing:1.2px;padding:3px 12px;border-radius:20px">SECURE PORTAL</span>
+    <h2 style="margin:12px 0 4px;color:#0a2a5a;font-size:22px">Islamabad Police Prep</h2>
+    <p style="margin:0 0 18px;color:#5a657d;font-size:13px">Sign in with your Username &amp; Password</p>
+    <input id="loginUserInp" type="text" placeholder="Username (e.g. nadeem or qasirnawaz)" style="width:100%;padding:12px 14px;border:2px solid #c9d5ef;border-radius:12px;font-size:15px;margin-bottom:10px;outline:none">
+    <input id="loginPassInp" type="password" placeholder="Password" style="width:100%;padding:12px 14px;border:2px solid #c9d5ef;border-radius:12px;font-size:15px;margin-bottom:14px;outline:none">
+    <button id="loginBtn" style="width:100%;background:linear-gradient(135deg,#0a2a5a,#123c7c);color:#fff;border:none;padding:14px;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer">Login</button>
+    <p id="loginErr" style="color:#d32f2f;font-size:13px;margin:10px 0 0;min-height:18px"></p>
+  </div>
+</div>
 
-</script>
-    $('rv').innerHTML=h||'<div class="card" style="text-align:center">🎉 Koi ghalti nahi!</div>'}
-home();
-
-</script>
-
-<!-- PASTE THE FIREBASE CODE HERE -->
 <script type="module">
   import { initializeApp } from "https://gstatic.com";
   import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://gstatic.com";
-  import { getFirestore, collection, addDoc, getDocs, doc, setDoc } from "https://gstatic.com";
+  import { getFirestore } from "https://gstatic.com";
 
   const firebaseConfig = {
     apiKey: "AIzaSyCNx1YReWbqfgBTvrXF3t4RyVrl58YE0JQ",
@@ -139,18 +144,54 @@ home();
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  // Login helper: accepts either "shafiq" or "shafiq@testprep.app"
-  window.loginUser = async function(usernameOrEmail, password) {
-    const cleanInput = usernameOrEmail.trim().toLowerCase();
-    const email = cleanInput.includes("@") ? cleanInput : `${cleanInput}${USER_DOMAIN}`;
-    return await signInWithEmailAndPassword(auth, email, password);
+  const overlay = document.getElementById("authOverlay");
+  const errBox = document.getElementById("loginErr");
+
+  // Add a Logout button at the top-right of the header
+  const header = document.querySelector("header");
+  if (header) {
+    header.style.position = "relative";
+    const outBtn = document.createElement("button");
+    outBtn.textContent = "Logout";
+    outBtn.style.cssText = "position:absolute;top:14px;right:14px;background:#d4a73a;color:#3a2a00;border:none;padding:6px 12px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer";
+    outBtn.onclick = () => signOut(auth);
+    header.appendChild(outBtn);
+  }
+
+  // Handle Login click
+  document.getElementById("loginBtn").onclick = async () => {
+    const rawUser = document.getElementById("loginUserInp").value.trim().toLowerCase();
+    const pass = document.getElementById("loginPassInp").value;
+    errBox.textContent = "";
+    if (!rawUser || !pass) {
+      errBox.textContent = "Please enter both username and password.";
+      return;
+    }
+    const email = rawUser.includes("@") ? rawUser : `${rawUser}${USER_DOMAIN}`;
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch (e) {
+      errBox.textContent = "Invalid username or password.";
+    }
   };
 
-  // Role check helper
-  window.isSupervisor = function(user) {
-    return user && user.email && user.email.toLowerCase() === SUPERVISOR_EMAIL;
-  };
+  // Show or hide the login overlay based on login state
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      overlay.style.display = "none";
+      const uname = user.email.split("@")[0].toUpperCase();
+      const spBanner = document.querySelector("header .sp");
+      if (spBanner) {
+        spBanner.textContent = user.email.toLowerCase() === SUPERVISOR_EMAIL
+          ? `Supervisor: ${uname}`
+          : `Student: ${uname}`;
+      }
+    } else {
+      overlay.style.display = "flex";
+    }
+  });
 </script>
+
 
 <footer>Islamabad Police Past Papers &bull; Special for Qasir Nawaz Machhi</footer></body></html>
 
