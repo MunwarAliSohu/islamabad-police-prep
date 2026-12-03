@@ -109,6 +109,8 @@ function rv(m){
     h+=`<div class="card rv ${ok?'':'w'}"><b>${i+1}. ${esc(q[0])}</b><p>Your: <span class="${ok?'correct':'wrong'}">${y}</span></p><p>Sahi: <span class="correct">${L[q[2]]}) ${esc(q[1][q[2]])}</span></p>${q[3]?`<div class="ex">${esc(q[3])}</div>`:''}</div>`});
   $('rv').innerHTML=h||'<div class="card" style="text-align:center">&#127881; Koi ghalti nahi!</div>'}
 home();
+</script>
+
 <!-- LOGIN SCREEN OVERLAY & FIREBASE AUTH -->
 <div id="authOverlay" style="position:fixed;inset:0;background:linear-gradient(135deg,#071d42,#0a2a5a 55%,#1a4a96);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px">
   <div style="background:#fff;border-radius:20px;padding:28px 22px;max-width:380px;width:100%;box-shadow:0 12px 32px #0006;text-align:center">
@@ -129,7 +131,7 @@ home();
 
   const firebaseConfig = {
     apiKey: "AIzaSyCNx1YReWbqfgBTvrXF3t4RyVrl58YE0JQ",
-    authDomain: "://firebaseapp.com",
+    authDomain: "test-prepration-ba514.firebaseapp.com",
     projectId: "test-prepration-ba514",
     storageBucket: "test-prepration-ba514.firebasestorage.app",
     messagingSenderId: "701786973137",
@@ -186,11 +188,18 @@ home();
           ? `Supervisor: ${uname}`
           : `Student: ${uname}`;
       }
+      // Automatically bypass the old local password prompt once Firebase logs in
+      if (typeof st !== "undefined" && typeof DK === "function") {
+        st.set("auth", { d: DK() });
+        st.set("nm", uname);
+        if (typeof plan === "function") plan();
+        if (typeof home === "function") home();
+      }
     } else {
       overlay.style.display = "flex";
     }
   });
 </script>
 
-
-<footer>Islamabad Police Past Papers &bull; Special for Qasir Nawaz Machhi</footer></body></html>
+<footer>Islamabad Police Past Papers &bull; Special for Qasir Nawaz Machhi</footer>
+</body></html>
